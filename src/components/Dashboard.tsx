@@ -3,6 +3,7 @@ import { motion } from 'motion/react';
 import { useNavigate } from 'react-router-dom';
 import { TrendingUp, TrendingDown, Wallet, ShieldCheck, Calendar, ArrowUpRight, ArrowDownRight, Info } from 'lucide-react';
 import { AreaChart, Area, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, BarChart, Bar } from 'recharts';
+import { mockApi } from '../services/api';
 
 const data = [
   { name: 'Jan', pl: 1200 },
@@ -21,11 +22,8 @@ export default function Dashboard({ user }: { user: any }) {
   useEffect(() => {
     const fetchStats = async () => {
       try {
-        const response = await fetch('/api/dashboard/stats', {
-          headers: { 'Authorization': `Bearer ${localStorage.getItem('token')}` }
-        });
-        const data = await response.json();
-        setStats(data);
+        const statsData = await mockApi.getStats();
+        setStats(statsData);
       } catch (err) {
         console.error(err);
       } finally {

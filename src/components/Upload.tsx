@@ -3,6 +3,7 @@ import { motion, AnimatePresence } from 'motion/react';
 import { Upload as UploadIcon, FileText, CheckCircle2, AlertCircle, Trash2, ShieldCheck, Zap, ArrowRight, Loader2 } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 import { SPORTSBOOKS } from '../constants';
+import { mockApi } from '../services/api';
 
 export default function Upload() {
   const [file, setFile] = useState<File | null>(null);
@@ -20,24 +21,10 @@ export default function Upload() {
     if (!file || !sportsbook) return;
 
     setStatus('uploading');
-    const formData = new FormData();
-    formData.append('file', file);
-    formData.append('sportsbookId', sportsbook.toString());
 
     try {
-      const response = await fetch('/api/uploads', {
-        method: 'POST',
-        headers: { 'Authorization': `Bearer ${localStorage.getItem('token')}` },
-        body: formData
-      });
-      const data = await response.json();
-      if (!response.ok) throw new Error(data.error);
-      
-      setStatus('processing');
-      // Simulated processing time for the prototype
-      setTimeout(() => {
-        setStatus('done');
-      }, 3000);
+      await mockApi.uploadFile();
+      setStatus('done');
     } catch (err) {
       console.error(err);
       setStatus('error');

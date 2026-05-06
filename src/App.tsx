@@ -48,7 +48,7 @@ const Navigation = ({ user, logout }: { user: any; logout: any }) => {
       <div className="flex md:flex-col items-center md:items-start justify-around md:justify-start h-16 md:h-full p-2 md:p-6">
         <div className="hidden md:flex items-center gap-2 mb-10 px-2">
           <div className="w-8 h-8 bg-[#22C55E] rounded-lg flex items-center justify-center font-bold text-black italic">B</div>
-          <span className="text-xl font-bold tracking-tight">Sports Tax <span className="text-[#22C55E]">AI</span></span>
+          <span className="text-xl font-bold tracking-tight">BetTax <span className="text-[#22C55E]">AI</span></span>
         </div>
 
         <div className="flex md:flex-col w-full gap-1 md:gap-4">

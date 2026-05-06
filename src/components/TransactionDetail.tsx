@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import { motion } from 'motion/react';
 import { ArrowLeft, ShieldCheck, Calendar, Wallet, Trophy, Hash, Clock, AlertCircle, Edit3, Trash2, ExternalLink } from 'lucide-react';
+import { mockApi } from '../services/api';
 
 export default function TransactionDetail() {
   const { id } = useParams();
@@ -12,12 +13,7 @@ export default function TransactionDetail() {
   useEffect(() => {
     const fetchDetail = async () => {
       try {
-        // In a real app, we'd have a specific /api/transactions/:id endpoint
-        // For this prototype, we'll fetch all and find the one (sql.js doesn't persist across sessions well in memory)
-        const response = await fetch('/api/transactions', {
-          headers: { 'Authorization': `Bearer ${localStorage.getItem('token')}` }
-        });
-        const transactions = await response.json();
+        const transactions = await mockApi.getTransactions();
         const found = transactions.find((t: any) => t.id.toString() === id);
         setTx(found);
       } catch (err) {

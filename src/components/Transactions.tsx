@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { motion, AnimatePresence } from 'motion/react';
 import { Search, Filter, ArrowUpDown, ChevronRight, CheckCircle2, AlertCircle, Clock, MoreVertical, Edit3, Trash2 } from 'lucide-react';
+import { mockApi } from '../services/api';
 
 export default function Transactions() {
   const [txs, setTxs] = useState<any[]>([]);
@@ -12,11 +13,8 @@ export default function Transactions() {
   useEffect(() => {
     const fetchTxs = async () => {
       try {
-        const response = await fetch('/api/transactions', {
-          headers: { 'Authorization': `Bearer ${localStorage.getItem('token')}` }
-        });
-        const data = await response.json();
-        setTxs(data);
+        const txsData = await mockApi.getTransactions();
+        setTxs(txsData);
       } catch (err) {
         console.error(err);
       } finally {

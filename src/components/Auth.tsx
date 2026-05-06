@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { motion } from 'motion/react';
 import { Mail, Lock, User, ArrowRight, ShieldCheck } from 'lucide-react';
+import { mockApi } from '../services/api';
 
 export default function Auth({ onLogin }: { onLogin: (user: any, token: string) => void }) {
   const [isLogin, setIsLogin] = useState(true);
@@ -15,20 +16,13 @@ export default function Auth({ onLogin }: { onLogin: (user: any, token: string) 
     setLoading(true);
     setError('');
 
-    const endpoint = isLogin ? '/api/auth/login' : '/api/auth/register';
-    const body = isLogin ? { email, password } : { email, password, name };
-
     try {
-      const response = await fetch(endpoint, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(body)
-      });
-      const data = await response.json();
-      if (!response.ok) throw new Error(data.error || 'Authenication failed');
+      const data = isLogin 
+        ? await mockApi.login() 
+        : await mockApi.register();
       onLogin(data.user, data.token);
     } catch (err: any) {
-      setError(err.message);
+      setError('Authentication failed. Please try again.');
     } finally {
       setLoading(false);
     }
